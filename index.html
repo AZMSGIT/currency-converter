@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter with API Integration</title>
+  <meta name="description" content="Convert currencies using live exchange rates. Final project, Ala-Too International University.">
+  <link rel="icon" href="assets/ala-too-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <img src="assets/ala-too-logo.png" alt="Ala-Too International University seal" width="44" height="44">
+    <span>Ala-Too International University</span>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="title">
+      <div class="card-head">
+        <h1 id="title">Currency Converter</h1>
+        <button class="ghost" id="refresh" type="button" title="Fetch the latest rates">Refresh rates</button>
+      </div>
+
+      <div class="alert" id="alert" role="alert" hidden>
+        <span id="alert-text"></span>
+        <button class="ghost" id="retry" type="button">Try again</button>
+      </div>
+
+      <label class="label" for="amount">Amount</label>
+      <div class="amount-box">
+        <span class="symbol" id="symbol">$</span>
+        <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="amount-hint">
+      </div>
+      <p class="hint" id="amount-hint" aria-live="polite"></p>
+
+      <div class="pair">
+        <div class="field">
+          <label class="label" for="from">From</label>
+          <div class="picker">
+            <span class="badge" id="from-badge">US</span>
+            <span class="picker-text"><b id="from-code">USD</b><small id="from-name">US Dollar</small></span>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+            <select id="from" aria-label="From currency"></select>
+          </div>
+        </div>
+
+        <button class="swap" id="swap" type="button" aria-label="Swap currencies">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h13M12 3l4 4-4 4M17 13H4M8 9l-4 4 4 4"/></svg>
+        </button>
+
+        <div class="field">
+          <label class="label" for="to">To</label>
+          <div class="picker">
+            <span class="badge" id="to-badge">KG</span>
+            <span class="picker-text"><b id="to-code">KGS</b><small id="to-name">Kyrgyzstani Som</small></span>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+            <select id="to" aria-label="To currency"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="spinner-row" id="loading"><span class="spinner"></span> Loading live rates…</div>
+        <div id="result-body" hidden>
+          <p class="eq" id="eq"></p>
+          <p class="big"><span id="out">0</span> <small id="out-code">KGS</small></p>
+          <p class="rates"><span id="rate-a"></span><span id="rate-b"></span></p>
+          <p class="updated" id="updated"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card history" aria-labelledby="hist-title">
+      <div class="card-head">
+        <h2 id="hist-title">Recent conversions</h2>
+        <button class="ghost" id="clear" type="button">Clear history</button>
+      </div>
+      <ul id="history"></ul>
+      <p class="empty" id="empty">Your last 5 conversions will appear here.</p>
+    </section>
+
+    <p class="note">Exchange rates are indicative only. Not for commercial use. Data: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/api.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
