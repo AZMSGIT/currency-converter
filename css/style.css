@@ -58,6 +58,7 @@ h1, h2 { font-size: 18px; font-weight: 500; color: #9a9588; }
 .eq, .rates, .updated { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .big { font-family: var(--mono); font-weight: 700; font-size: clamp(32px, 7vw, 54px); color: var(--accent); margin: 6px 0 10px; overflow-wrap: anywhere; line-height: 1.15; }
 .big small { font-size: 18px; font-weight: 400; color: var(--muted); }
+.copy { margin: 0 0 14px; }
 .rates { display: flex; flex-wrap: wrap; gap: 8px 36px; }
 .updated { margin-top: 10px; font-size: 12px; }
 .pop { animation: pop .35s ease; }

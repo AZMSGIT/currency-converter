@@ -13,6 +13,7 @@ A small web app that converts one currency into another using live exchange rate
 - Amount input with validation (empty, zero, negative and non-numeric input are handled)
 - From / To selectors showing code and name, 24 currencies
 - Swap button with animation; the amount is kept and the result is recalculated
+- Copy result button: copies the result with currency codes, e.g. `100 USD = 8,746.4728 KGS`
 - Current rate in both directions and the time of the provider's last update
 - Recent conversions: the last 5 entries saved in `localStorage`, with a Clear history button
 - Loading indicator, clear API error messages, "Try again" button and toast notifications
@@ -48,6 +49,7 @@ currency-converter/
 ├── js/api.js           API layer: fetch, cache, conversion math
 ├── js/script.js        interface: validation, swap, history, toasts
 ├── assets/             university logo, screenshots
+├── presentation/       presentation, English and Russian (PPTX and PDF)
 ├── README.md
 └── .gitignore
 ```
@@ -57,8 +59,8 @@ currency-converter/
 No installation is needed, there are no dependencies. Clone or download the repository:
 
 ```bash
-git clone https://github.com/<your-username>/<repository-name>.git
-cd <repository-name>
+git clone https://github.com/AZMSGIT/currency-converter.git
+cd currency-converter
 ```
 
 ## How to Run Locally
@@ -108,8 +110,8 @@ A conversion is added to history after the user stops typing for about 1.2 secon
 
 The site is static, so it can be hosted for free on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
 
-- Live website: _add the link after publishing_
-- Repository: _add the link after creating it_
+- Live website: https://azmsgit.github.io/currency-converter/
+- Repository: https://github.com/AZMSGIT/currency-converter
 - Design reference: [Figma](https://www.figma.com/community/file/1669081534246073378/currencyy-converter)
 
 ## Author Information

@@ -18,6 +18,7 @@ const $ = (id) => document.getElementById(id);
 const el = { amount: $("amount"), from: $("from"), to: $("to"), hint: $("hint") || $("amount-hint"), swap: $("swap") };
 let state = { rates: null, updated: null };
 let historyTimer = null;
+let lastText = ""; // text for the Copy button, e.g. "100 USD = 8,746.4728 KGS"
 
 /* ---------- helpers ---------- */
 const nf = (n, min, max) => n.toLocaleString("en-US", { minimumFractionDigits: min, maximumFractionDigits: max });
@@ -111,6 +112,7 @@ function render(animate = false) {
     return;
   }
   $("result-body").hidden = false;
+  lastText = `${fmtIn(parsed.value)} ${from} = ${fmtOut(result)} ${to}`;
   $("eq").textContent = `${fmtIn(parsed.value)} ${from} =`;
   $("out").textContent = fmtOut(result);
   $("out-code").textContent = to;
@@ -167,6 +169,35 @@ function fillSelects() {
   el.from.value = "USD";
   el.to.value = "KGS";
 }
+
+/* ---------- copy result ---------- */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text); // modern API (needs https or localhost)
+    return true;
+  } catch {
+    // fallback for older browsers: copy from a hidden textarea
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { /* ignore */ }
+    ta.remove();
+    return ok;
+  }
+}
+$("copy").addEventListener("click", async () => {
+  if (!lastText) return;
+  const ok = await copyText(lastText);
+  toast(ok ? `Copied: ${lastText}` : "Couldn't copy. Please select the text manually.");
+  if (ok) {
+    $("copy").textContent = "Copied ✓";
+    setTimeout(() => ($("copy").textContent = "Copy result"), 1500);
+  }
+});
 
 /* ---------- events ---------- */
 el.amount.addEventListener("input", () => render());
